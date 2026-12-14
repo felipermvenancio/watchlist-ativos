@@ -1,0 +1,30 @@
+apscheduler>=3.10.4
+beautifulsoup4>=4.12.3
+certifi>=2024.0.0
+curl_cffi>=0.10.0
+fastapi>=0.115.0
+feedparser>=6.0.11
+numpy>=1.26.4
+pandas>=2.2.0
+pandas-datareader>=0.10.0
+pandas-ta-classic>=0.3.14b0
+pydantic>=2.0.0
+python-dotenv>=1.0.1
+requests>=2.32.0
+tzdata>=2024.1
+uvicorn[standard]>=0.32.0
+werkzeug>=3.0.0
+yfinance>=0.2.58
+
+# --- Serviços avançados (src/services) ---
+scikit-learn>=1.4.0        # Random Forest (ml_predictor)
+statsmodels>=0.14.0        # ARIMA (ml_predictor)
+plotly>=5.20.0             # Gráficos interativos (chart_service)
+fredapi>=0.5.2             # FED / FRED (macro_service)
+financedatabase>=2.2.0     # Screener de rivais (peers_news_service)
+financetoolkit>=2.0.0      # Múltiplos de 5 anos (sec_service; requer FMP_API_KEY)
+edgartools>=3.0.0          # Fatores de risco SEC / EDGAR (sec_service)
+
+# --- Ingestão Brasil (src/ingestion/brazil_oracles.py) ---
+mercados>=0.1.0            # Informes CVM / FundosNET / B3 de FIIs
+finbr>=0.1.0               # CDI, Selic e curva de juros DI1 (B3 / BCB)

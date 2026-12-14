@@ -1,0 +1,54 @@
+{
+  "watchlist_name": "Watchlist Diária de Estudo — B3 & Global",
+  "description": "Lista inicial de ativos para triagem educacional diária. Não representa recomendação de compra ou venda.",
+  "assets": [
+    {
+      "ticker": "PETR4.SA",
+      "name": "Petrobras PN",
+      "asset_class": "Ação BR",
+      "sector": "Petróleo, Gás e Biocombustíveis",
+      "keywords": ["petrobras", "petr4", "petróleo", "brent", "combustíveis", "dividendos"],
+      "study_notes": "Acompanhar preço do petróleo Brent, política de dividendos e disciplina de capex."
+    },
+    {
+      "ticker": "VALE3.SA",
+      "name": "Vale ON",
+      "asset_class": "Ação BR",
+      "sector": "Mineração",
+      "keywords": ["vale", "vale3", "minério", "china", "commodities", "siderurgia"],
+      "study_notes": "Sensível à atividade econômica chinesa, preço do minério de ferro e câmbio."
+    },
+    {
+      "ticker": "ITUB4.SA",
+      "name": "Itaú Unibanco PN",
+      "asset_class": "Ação BR",
+      "sector": "Financeiro / Bancos",
+      "keywords": ["itaú", "itub4", "bancos", "selic", "crédito", "juros", "inadimplência"],
+      "study_notes": "Avaliar ROE recorrente, inadimplência, margem financeira e ciclo da Selic."
+    },
+    {
+      "ticker": "WEGE3.SA",
+      "name": "WEG ON",
+      "asset_class": "Ação BR",
+      "sector": "Bens Industriais",
+      "keywords": ["weg", "wege3", "indústria", "dólar", "exportação", "energia"],
+      "study_notes": "Observar múltiplo P/L frente ao crescimento de receita externa e margens operacionais."
+    },
+    {
+      "ticker": "HGLG11.SA",
+      "name": "CSHG Logística FII",
+      "asset_class": "FII",
+      "sector": "Fundo Imobiliário — Logística",
+      "keywords": ["fii", "fundos imobiliários", "ifix", "selic", "juros", "logística", "hglg11"],
+      "study_notes": "Acompanhar P/VP, vacância física/financeira, dividend yield e curva de juros reais."
+    },
+    {
+      "ticker": "IVVB11.SA",
+      "name": "iShares S&P 500 FIC FI IE",
+      "asset_class": "ETF",
+      "sector": "Renda Variável EUA (em BRL)",
+      "keywords": ["s&p 500", "fed", "estados unidos", "dólar", "wall street", "inflação eua"],
+      "study_notes": "Exposição ao S&P 500 + variação cambial USD/BRL; acompanhar Fed e resultados nos EUA."
+    }
+  ]
+}

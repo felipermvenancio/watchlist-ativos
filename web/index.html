@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>CoreAssets — S&amp;P 500 · US ETFs · Crypto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=26.0" />
+  <link rel="stylesheet" href="services.css?v=2.0" />
+</head>
+<body>
+  <!-- GLOBAL FIXED TOP TICKER TAPE -->
+  <div id="market-ticker-wrap" class="ticker-wrap" role="region" aria-label="Global Market Quotes">
+    <div id="market-ticker-move" class="ticker-move">
+      <span class="ticker-item">S&amp;P 500 · NASDAQ · GOLD · BTC/USD — syncing…</span>
+    </div>
+  </div>
+
+  <!-- INSTITUTIONAL TOP NAVBAR -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <span class="brand-mark">CA</span>
+        <div class="brand-titles">
+          <div class="brand-top-line">
+            <h1 id="watchlist-title">CoreAssets</h1>
+            <span class="eyebrow-pill" id="header-eyebrow">S&amp;P 500 · US ETFs · CRYPTO</span>
+          </div>
+          <div class="subtitle-row">
+            <p class="subtitle" id="last-updated">Syncing market databases…</p>
+            <span id="refresh-status-badge" class="refresh-status-badge hidden" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="top-primary-nav" aria-label="Primary Navigation">
+        <button id="nav-btn-ativos" class="top-nav-link active" data-nav="ativos" type="button">Quant Score</button>
+        <button id="nav-btn-watchlist" class="top-nav-link" data-nav="watchlist" type="button">
+          Watchlist <span class="nav-count-badge" id="nav-watchlist-count">0</span>
+        </button>
+        <button id="nav-btn-alerts" class="top-nav-link" data-nav="alerts" type="button">
+          Alerts <span class="nav-alert-badge hidden" id="nav-alerts-unread">0</span>
+        </button>
+        <button id="nav-btn-simulator" class="top-nav-link" data-nav="simulator" type="button">DCA Simulator</button>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="btn-view-mode"
+          class="view-mode-toggle"
+          type="button"
+          aria-pressed="false"
+          title="Switch between Advanced View and Compact View"
+        >
+          <span class="view-mode-track" aria-hidden="true"><span class="view-mode-thumb"></span></span>
+          <span id="view-mode-label">View: Advanced</span>
+        </button>
+        <button
+          id="btn-notifications-bell"
+          class="btn btn-ghost btn-sm bell-btn"
+          type="button"
+          title="Alerts &amp; Notifications"
+          aria-label="Open Alerts and Notifications"
+        >
+          <span class="bell-icon" aria-hidden="true">🔔</span>
+          <span id="bell-unread-badge" class="bell-badge hidden">0</span>
+        </button>
+        <button id="btn-reload" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+        <button id="btn-auth-open" class="btn btn-auth btn-sm" type="button">Sign In / Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DISCREET MACRO STRIP (GOLD) + EDUCATIONAL DISCLAIMER -->
+  <div class="subbar-strip">
+    <div class="container subbar-inner">
+      <div class="macro-inline-group">
+        <div class="gold-inline-ticker" id="gold-inline-ticker" aria-label="Gold Quote">
+          <span class="gold-inline-label">GOLD · GC=F</span>
+          <strong class="usd-rate-compact" id="gold-rate-compact">$ —</strong>
+          <span class="usd-delta-badge" id="gold-daily-badge">—</span>
+        </div>
+      </div>
+
+      <div class="disclaimer-inline" role="note">
+        <span class="disclaimer-tag">EDUCATIONAL</span>
+        <span id="global-disclaimer">Informational quantitative screening · No order execution · No guaranteed returns.</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <!-- Methodological Notice Banner exclusive to the Crypto Market -->
+    <section id="crypto-global-warning" class="crypto-warning-banner hidden" role="alert">
+      <div class="crypto-banner-stack">
+        <div class="crypto-banner-row">
+          <span class="crypto-warning-badge">ISOLATED CRYPTO ENGINE</span>
+          <p class="crypto-warning-copy">
+            <strong>Methodological Notice:</strong> Cryptocurrencies follow dedicated evaluation criteria (Tokenomics, On-Chain Metrics, and Technical Flow), independent from traditional equities and ETFs. All crypto pairs are evaluated strictly in USD ($); use crypto scores as complementary quantitative research.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="load-notice" class="notice-banner hidden"></section>
+
+    <!-- COMMAND BAR: MARKETS + ON-DEMAND SEARCH -->
+    <section class="master-bar">
+      <div class="market-toggle" role="tablist" aria-label="Market Selection">
+        <button id="toggle-us" class="market-btn active" data-market="US" type="button" role="tab" aria-selected="true">
+          <span class="market-flag market-flag-us">US</span>
+          <span>
+            <strong>US Stocks · S&amp;P 500</strong>
+            <small>Top 50 US · USD</small>
+          </span>
+        </button>
+        <button id="filter-us-etfs" class="market-btn" data-market="US_ETFS" type="button" role="tab" aria-selected="false">
+          <span class="market-flag market-flag-us-etfs">ETF</span>
+          <span>
+            <strong>US ETFs</strong>
+            <small>NYSE &amp; NASDAQ · USD</small>
+          </span>
+        </button>
+        <button id="filter-cripto" class="market-btn" data-market="CRYPTO" type="button" role="tab" aria-selected="false">
+          <span class="market-flag market-flag-crypto">₿</span>
+          <span>
+            <strong>Crypto</strong>
+            <small>Top 15 · USD</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- ON-DEMAND LIVE SEARCH BAR -->
+      <form id="ondemand-search-form" class="search-form" autocomplete="off">
+        <input
+          id="ondemand-search-input"
+          type="search"
+          placeholder="Search live ticker in USD (AAPL, NVDA, MSFT, SPY, QQQ, BTC-USD)…"
+          aria-label="Search ticker on demand via API"
+        />
+        <button id="btn-search-submit" class="btn btn-primary" type="submit">Analyze</button>
+        <button id="btn-clear-search" class="btn btn-ghost hidden" type="button">Clear</button>
+      </form>
+    </section>
+
+    <!-- ON-DEMAND SEARCH RESULT -->
+    <section id="ondemand-result-section" class="panel-section hidden">
+      <div id="tradingview-widget-container" style="height: 400px; width: 100%; border-radius: 4px; overflow: hidden;"></div>
+    </section>
+
+    <!-- MODULAR KPI STRIP (6-COLUMN COMPACT GRID) -->
+    <section class="hero-strip" id="hero-strip">
+      <div class="hero-kpis">
+        <article class="kpi-card kpi-discovery">
+          <span class="kpi-label" id="kpi-market-label">Coverage (S&amp;P 500)</span>
+          <strong class="kpi-value" id="kpi-discovered">—</strong>
+          <span class="kpi-foot" id="kpi-discovery-source">Top 50 liquidity</span>
+        </article>
+        <article class="kpi-card kpi-short">
+          <span class="kpi-label">Short Term (&gt;80)</span>
+          <strong class="kpi-value" id="kpi-janela-curto">—</strong>
+          <span class="kpi-foot" id="kpi-avg-curto">Avg: —</span>
+        </article>
+        <article id="kpi-card-medio" class="kpi-card kpi-medium">
+          <span class="kpi-label">Medium Term (&gt;80)</span>
+          <strong class="kpi-value" id="kpi-janela-medio">—</strong>
+          <span class="kpi-foot" id="kpi-avg-medio">Avg: —</span>
+        </article>
+        <article class="kpi-card kpi-long">
+          <span class="kpi-label">Long Term (&gt;80)</span>
+          <strong class="kpi-value" id="kpi-janela-longo">—</strong>
+          <span class="kpi-foot" id="kpi-avg-longo">Avg: —</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label" id="kpi-sent-label">Sentiment</span>
+          <strong class="kpi-value kpi-value-sm" id="kpi-sent-val">—</strong>
+          <span class="kpi-foot" id="kpi-macro-sources">Open feeds</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Tracked Sectors</span>
+          <strong class="kpi-value" id="kpi-sectors">—</strong>
+          <span class="kpi-foot" id="kpi-currency-foot">USD Base</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- HORIZON & MODULE NAVIGATION -->
+    <nav class="horizon-tabs-bar" aria-label="Horizons and Tools">
+      <div class="primary-tabs">
+        <button class="horizon-tab active" data-tab="curto_prazo" type="button">
+          <span class="tab-kicker" id="kicker-curto">TOP 10 · S&amp;P 500 (USD)</span>
+          <strong>Short Term</strong>
+          <small id="tab-sub-curto">RSI · Volatility · Momentum</small>
+        </button>
+        <button id="tab-btn-medio" class="horizon-tab" data-tab="medio_prazo" type="button">
+          <span class="tab-kicker" id="kicker-medio">TOP 10 · S&amp;P 500 (USD)</span>
+          <strong>Medium Term</strong>
+          <small id="tab-sub-medio">SMA 50/200 · Sector Flow</small>
+        </button>
+        <button class="horizon-tab" data-tab="longo_prazo" type="button">
+          <span class="tab-kicker" id="kicker-longo">TOP 10 · S&amp;P 500 (USD)</span>
+          <strong>Long Term</strong>
+          <small id="tab-sub-longo">P/E · P/B · ROE · DY</small>
+        </button>
+      </div>
+      <div class="secondary-tabs">
+        <button class="aux-tab aux-tab-watchlist" data-tab="watchlist" id="tab-btn-watchlist" type="button">
+          ★ Watchlist <span class="watchlist-count-pill" id="watchlist-count">0</span>
+        </button>
+        <button class="aux-tab aux-tab-alerts" data-tab="alerts" id="tab-btn-alerts" type="button">
+          Alerts &amp; Notifications
+        </button>
+        <button class="aux-tab aux-tab-exit" data-tab="exit_radar" type="button">Exit Radar</button>
+        <button class="aux-tab" data-tab="simulator" type="button">DCA &amp; Scenario Simulator</button>
+      </div>
+    </nav>
+
+    <!-- SECTION: USER WATCHLIST -->
+    <section id="section-watchlist" class="panel-section hidden">
+      <div class="section-strip card">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div>
+            <span class="role-badge role-watchlist">WATCHLIST · 24/7 VIP ALERTS</span>
+            <h2>Watchlist</h2>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span id="watchlist-status" class="muted" style="font-size:0.8rem;"></span>
+            <button id="btn-refresh-watchlist" class="btn btn-primary btn-sm" type="button">Refresh Watchlist</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="watchlist-grid" class="horizon-grid mt-16"></div>
+    </section>
+
+    <!-- SECTION: EXIT RADAR -->
+    <section id="section-exit" class="panel-section hidden">
+      <div class="section-strip card">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <div>
+            <span class="role-badge role-exit" id="exit-badge">TAKE PROFIT · TOP 10</span>
+            <h2 id="exit-title">Exit Radar</h2>
+          </div>
+          <div class="exit-pill-note" id="exit-isolation-note">
+            Ranked by <strong>Exhaustion Score (0–100)</strong>
+          </div>
+        </div>
+        <ul class="compact-bullets">
+          <li>Technical overextension signals (elevated RSI, stretch above SMA 20, and consensus target proximity).</li>
+          <li>Quantitative reference for risk management and partial profit-taking.</li>
+        </ul>
+        <p class="muted advanced-only" id="exit-formula" style="margin: 6px 0 0; font-size: 0.78rem;"></p>
+      </div>
+
+      <div id="exit-top10-grid" class="horizon-grid mt-16">
+        <div class="card muted">Loading Exit Radar…</div>
+      </div>
+    </section>
+
+    <!-- SECTION: TOP 10 BY HORIZON -->
+    <section id="section-horizon" class="panel-section">
+      <div class="section-strip card">
+        <div class="section-header" style="margin-bottom: 4px;">
+          <div>
+            <span class="role-badge role-janela" id="horizon-badge">RANKING · TOP 10</span>
+            <h2 id="horizon-title">Top 10 — Short Term</h2>
+            <p class="muted" style="margin: 4px 0 0; font-size: 0.82rem;">Top tracked assets — to analyze any other ticker in real time, use the search bar above.</p>
+          </div>
+          <div class="horizon-pill-note" id="horizon-isolation-note">
+            Isolated market · Horizon-specific score
+          </div>
+        </div>
+        <p class="muted advanced-only" id="horizon-formula" style="margin: 0; font-size: 0.8rem;"></p>
+      </div>
+
+      <div id="horizon-top10-grid" class="horizon-grid mt-16">
+        <div class="card muted">Loading assets…</div>
+      </div>
+    </section>
+
+    <!-- SECTION: INVESTMENT & DCA SIMULATOR -->
+    <section id="section-simulator" class="panel-section hidden">
+      <div class="section-strip card">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <div>
+            <span class="role-badge role-calc">QUANTITATIVE SIMULATOR</span>
+            <h2>Investment &amp; Scenario Simulator</h2>
+          </div>
+        </div>
+        <ul class="compact-bullets">
+          <li><strong>Automatic horizon mapping:</strong> ≤ 90d Short · 91–365d Medium · &gt; 365d Long.</li>
+          <li><strong>Statistical projection:</strong> Historical volatility (±1σ) calibrated by Conviction Score.</li>
+          <li><strong>Conservative Scenario (-1σ):</strong> Strictly zero Alpha bonus.</li>
+        </ul>
+      </div>
+
+      <div class="card mt-16">
+        <form id="simulator-form" class="sim-form-grid" autocomplete="off">
+          <div class="field autocomplete-field">
+            <label for="sim-ticker-input">Ticker</label>
+            <div class="autocomplete-wrap">
+              <input
+                id="sim-ticker-input"
+                type="text"
+                placeholder="AAPL, NVDA, SPY, BTC-USD…"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="sim-autocomplete-list"
+              />
+              <div id="sim-autocomplete-list" class="autocomplete-dropdown hidden" role="listbox"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sim-amount" id="sim-amount-label">Initial Investment ($)</label>
+            <input id="sim-amount" type="text" inputmode="decimal" value="$5,000.00" required />
+          </div>
+          <div class="field">
+            <label for="sim-monthly" id="sim-monthly-label">Optional Monthly Contribution ($)</label>
+            <input id="sim-monthly" type="text" inputmode="decimal" value="$500.00" />
+          </div>
+          <div class="field">
+            <label for="sim-horizon">Horizon (Days)</label>
+            <input
+              id="sim-horizon"
+              type="number"
+              min="1"
+              max="10950"
+              step="1"
+              value="180"
+              placeholder="180"
+              required
+            />
+          </div>
+          <div class="field field-submit">
+            <button id="btn-sim-submit" class="btn btn-action" type="submit" style="width:100%;">Simulate 3 Scenarios</button>
+          </div>
+        </form>
+
+        <div class="quick-days-strip" aria-label="Horizon shortcuts">
+          <span class="muted" style="font-size:0.74rem;">Horizon:</span>
+          <button class="day-chip" data-days="30" type="button">30d</button>
+          <button class="day-chip" data-days="90" type="button">90d</button>
+          <button class="day-chip" data-days="180" type="button">180d</button>
+          <button class="day-chip" data-days="365" type="button">1Y</button>
+          <button class="day-chip" data-days="730" type="button">2Y</button>
+          <button class="day-chip" data-days="1500" type="button">4Y</button>
+        </div>
+
+        <div id="simulator-output" class="mt-16"></div>
+      </div>
+
+      <!-- HISTORICAL DCA SIMULATOR & CSV PORTFOLIO IMPORT (TOTAL RETURN VS. S&P 500) — services.js -->
+      <div class="card mt-16" id="svc-sim-page-card">
+        <div class="svc-head">
+          <div>
+            <span class="role-badge role-calc">HISTORICAL BACKTEST · TOTAL RETURN</span>
+            <h3 style="margin:4px 0 0;">Historical DCA Simulator &amp; CSV Portfolio (Total Return vs. S&amp;P 500)</h3>
+          </div>
+          <span class="svc-tag">DIVIDENDS REINVESTED · BENCHMARK ^GSPC</span>
+        </div>
+        <form id="svc-page-dca-form" class="svc-dca-form" autocomplete="off">
+          <label>Ticker<input id="svc-page-dca-ticker" type="text" value="AAPL" placeholder="e.g. AAPL, SPY, BTC-USD" style="width:150px;text-transform:uppercase;" required /></label>
+          <label>Contribution ($)<input id="svc-page-dca-amount" type="number" min="1" step="any" value="500" /></label>
+          <label>Frequency<select id="svc-page-dca-freq"><option value="mensal">Monthly</option><option value="quinzenal">Biweekly</option><option value="semanal">Weekly</option><option value="trimestral">Quarterly</option></select></label>
+          <label>Years<input id="svc-page-dca-years" type="number" min="0.25" max="10" step="0.25" value="3" /></label>
+          <button class="btn btn-action btn-sm" type="submit">Run Historical DCA</button>
+        </form>
+        <div id="svc-page-dca-result" class="muted">Simulate recurring contributions at real dividend-adjusted historical prices and benchmark directly against the S&amp;P 500.</div>
+        <div id="svc-page-dca-plot" class="svc-plot svc-plot-sm"></div>
+
+        <details class="svc-csv-box" open>
+          <summary>Import Brokerage CSV Statement (Average Cost + Total Return w/ Dividends vs. S&amp;P 500)</summary>
+          <div class="svc-csv-controls">
+            <input id="svc-page-csv-file" type="file" accept=".csv,.txt" />
+            <button id="btn-svc-page-csv-sample" class="btn btn-ghost btn-sm" type="button">Load Sample CSV</button>
+          </div>
+          <textarea id="svc-page-csv-text" class="svc-csv-textarea" rows="4" placeholder="date,ticker,side,quantity,price&#10;2023-06-15,AAPL,BUY,10,183.95&#10;2024-01-16,MSFT,BUY,5,388.47"></textarea>
+          <div style="margin-top:6px;">
+            <button id="btn-svc-page-csv-eval" class="btn btn-action btn-sm" type="button">Evaluate Portfolio (Total Return vs. S&amp;P 500)</button>
+          </div>
+          <div id="svc-page-csv-result" class="muted" style="margin-top:8px;"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- DEDICATED SECTION: ALERTS & NOTIFICATIONS + SUPPORT -->
+    <section id="section-alerts" class="panel-section hidden">
+      <div class="section-strip card">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <div>
+            <span class="role-badge role-alerts">CUSTOM ALERTS · EMAIL &amp; PORTAL</span>
+            <h2>Alerts &amp; Notifications</h2>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span id="alerts-smtp-pill" class="alerts-status-pill">Portal active</span>
+            <button id="btn-refresh-alerts" class="btn btn-primary btn-sm" type="button">Refresh</button>
+          </div>
+        </div>
+        <ul class="compact-bullets">
+          <li>Create custom rules for a specific ticker, your entire Watchlist, or the Opportunity Ranking (Short and Long Term).</li>
+          <li>Triggered alerts are logged immediately in the portal and sent via email as soon as the condition is met.</li>
+        </ul>
+      </div>
+
+      <!-- LOGIN GATE (VISIBLE ONLY WHEN SIGNED OUT) -->
+      <div id="alerts-auth-gate" class="card mt-16 alerts-auth-gate hidden">
+        <div class="alerts-auth-gate-inner">
+          <div>
+            <h3 style="margin:0 0 6px;">Sign in to configure your Alerts</h3>
+            <p class="muted" style="margin:0; font-size:0.84rem;">
+              Create price target, score change, and ranking movement rules linked to your account and email.
+            </p>
+          </div>
+          <button id="btn-alerts-login-open" class="btn btn-primary btn-sm" type="button">Sign In / Sign Up</button>
+        </div>
+      </div>
+
+      <!-- AUTHENTICATED ALERTS & NOTIFICATIONS WORKSPACE -->
+      <div id="alerts-authenticated-wrap" class="alerts-workspace hidden">
+        <div class="alerts-top-grid mt-16">
+          <!-- CARD 1: NOTIFICATION EMAIL -->
+          <article class="card alerts-card">
+            <div class="alerts-card-head">
+              <div>
+                <span class="alerts-kicker">DELIVERY DESTINATION</span>
+                <h3>Notification Email</h3>
+              </div>
+            </div>
+            <p class="muted" style="margin:0 0 12px; font-size:0.8rem;">
+              By default we use your account email, or you can specify another address to receive automated alert notifications.
+            </p>
+            <form id="alerts-email-form" class="alerts-form" autocomplete="on" novalidate>
+              <div class="field">
+                <label for="alerts-notification-email">Recipient email</label>
+                <input
+                  id="alerts-notification-email"
+                  type="email"
+                  placeholder="you@domain.com"
+                  required
+                />
+              </div>
+              <label class="alerts-checkbox-row" for="alerts-email-enabled">
+                <input id="alerts-email-enabled" type="checkbox" checked />
+                <span>Send a copy of triggered alerts to this email</span>
+              </label>
+              <div id="alerts-email-feedback" class="alerts-inline-feedback hidden" role="status" aria-live="polite"></div>
+              <div class="alerts-form-actions">
+                <button id="btn-save-alert-email" class="btn btn-action btn-sm" type="submit">Save Email</button>
+                <span id="alerts-sender-note" class="muted" style="font-size:0.74rem;"></span>
+              </div>
+            </form>
+          </article>
+
+          <!-- CARD 2: ALERT RULE BUILDER -->
+          <article class="card alerts-card">
+            <div class="alerts-card-head">
+              <div>
+                <span class="alerts-kicker">NEW RULE</span>
+                <h3>Create Alert Rule</h3>
+              </div>
+            </div>
+            <form id="alerts-create-form" class="alerts-form" autocomplete="off" novalidate>
+              <div class="alerts-form-row">
+                <div class="field">
+                  <label for="alert-ticker-input">Asset or Scope</label>
+                  <input
+                    id="alert-ticker-input"
+                    type="text"
+                    placeholder="e.g. AAPL, NVDA, SPY, BTC-USD, WATCHLIST or RANKING"
+                    required
+                  />
+                  <div class="alerts-quick-chips" aria-label="Asset or scope shortcuts">
+                    <button class="alert-scope-chip" data-scope="WATCHLIST" type="button">My Watchlist</button>
+                    <button class="alert-scope-chip" data-scope="RANKING" type="button">Overall Ranking</button>
+                    <button class="alert-scope-chip" data-scope="AAPL" type="button">AAPL</button>
+                    <button class="alert-scope-chip" data-scope="NVDA" type="button">NVDA</button>
+                    <button class="alert-scope-chip" data-scope="BTC-USD" type="button">BTC-USD</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="alert-trigger-select">Trigger Condition</label>
+                  <select id="alert-trigger-select">
+                    <option value="NOTA_SUBIU">Score increased / reached threshold</option>
+                    <option value="NOTA_CAIU">Score decreased / fell to threshold</option>
+                    <option value="PRECO_SUBIU_PCT">Price rose (%)</option>
+                    <option value="PRECO_CAIU_PCT">Price dropped (%)</option>
+                    <option value="PRECO_ALVO_ACIMA">Price reached / exceeded target ($)</option>
+                    <option value="PRECO_ALVO_ABAIXO">Price fell to / below target ($)</option>
+                    <option value="RANKING_SUBIU_CURTO">Climbed positions in Ranking (Short Term)</option>
+                    <option value="RANKING_SUBIU_LONGO">Climbed positions in Ranking (Long Term)</option>
+                    <option value="ESGOTAMENTO_ACIMA">Exhaustion Score above (0–100)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="alerts-form-row">
+                <div class="field" id="alert-horizon-wrap">
+                  <label for="alert-horizon-select">Score Horizon</label>
+                  <select id="alert-horizon-select">
+                    <option value="curto">Short Term</option>
+                    <option value="medio">Medium Term</option>
+                    <option value="longo">Long Term</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="alert-value-input" id="alert-value-label">Target score (0–100) or +points</label>
+                  <input
+                    id="alert-value-input"
+                    type="number"
+                    step="any"
+                    min="0.01"
+                    placeholder="e.g. 80"
+                    required
+                  />
+                  <small id="alert-value-hint" class="muted" style="font-size:0.72rem;">
+                    Example: enter 80 to alert when crossing ≥ 80 pts, or 10 to alert when rising +10 pts.
+                  </small>
+                </div>
+              </div>
+
+              <div id="alerts-create-feedback" class="alerts-inline-feedback hidden" role="status" aria-live="polite"></div>
+              <div class="alerts-form-actions">
+                <button id="btn-add-alert" class="btn btn-primary btn-sm" type="submit">Add Alert</button>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <!-- CARD 3: CONFIGURED ALERT RULES -->
+        <article class="card mt-16">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <div>
+              <span class="alerts-kicker">CONTINUOUS MONITORING</span>
+              <h3 style="margin:2px 0 0;">My Active Alerts</h3>
+            </div>
+            <span id="alerts-rules-count" class="muted" style="font-size:0.78rem;">0 rules</span>
+          </div>
+          <div id="alerts-rules-list" class="alerts-rules-list">
+            <div class="muted" style="font-size:0.82rem;">Loading your alert rules…</div>
+          </div>
+        </article>
+
+        <!-- CARD 4: RECENT PORTAL NOTIFICATIONS -->
+        <article class="card mt-16">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <div>
+              <span class="alerts-kicker">PORTAL HISTORY</span>
+              <h3 style="margin:2px 0 0;">Recent Notifications</h3>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span id="alerts-unread-summary" class="muted" style="font-size:0.78rem;">0 unread</span>
+              <button id="btn-mark-all-read" class="btn btn-ghost btn-sm" type="button">Mark all as read</button>
+            </div>
+          </div>
+          <div id="alerts-notifications-list" class="portal-notifs-list">
+            <div class="muted" style="font-size:0.82rem;">No recent notifications.</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 5: SUPPORT & CONTACT (AVAILABLE TO ALL USERS) -->
+      <article id="alerts-support-card" class="card mt-16 support-contact-card">
+        <div class="support-contact-inner">
+          <div>
+            <span class="alerts-kicker">OFFICIAL SUPPORT &amp; CONTACT</span>
+            <h3 style="margin:3px 0 4px;">Need help or have questions about the platform?</h3>
+            <p class="muted" style="margin:0; font-size:0.82rem;">
+              Our team replies through our official support channel:
+              <strong id="alerts-support-email-display" class="support-email-text">support@coreassets.com</strong>
+            </p>
+          </div>
+          <div class="support-contact-actions">
+            <a id="alerts-support-mailto" class="btn btn-primary btn-sm" href="mailto:support@coreassets.com">
+              Email Support
+            </a>
+            <button id="btn-copy-support-alerts" class="btn btn-ghost btn-sm" type="button">
+              Copy Email
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>CoreAssets</strong> · Market data for quantitative research (S&amp;P 500 · US ETFs · Crypto in USD).</span>
+      <span class="footer-support-box">
+        Support:
+        <a id="footer-support-mailto" class="footer-support-link" href="mailto:support@coreassets.com">support@coreassets.com</a>
+        <button id="btn-copy-support-footer" class="btn-copy-inline" type="button" title="Copy support email">Copy</button>
+      </span>
+      <span class="muted">Sources: Yahoo Finance · CoinGecko · SEC Form 4 · FRED</span>
+    </div>
+  </footer>
+
+  <!-- FMP-STYLE MASTER-DETAIL ASSET MODAL -->
+  <div id="asset-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-asset-title">
+    <div class="modal-dialog" role="document">
+      <button id="btn-close-modal" class="modal-close-btn" type="button" aria-label="Close" onclick="closeAssetModal()">&times;</button>
+
+      <!-- Loading state -->
+      <div id="modal-loading-state" class="modal-loading hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong id="modal-loading-title" style="font-size:0.95rem;">Loading asset data…</strong>
+          <div class="muted" style="font-size:0.8rem;">Fetching live quote, multiples, technical zones, and chart…</div>
+        </div>
+      </div>
+
+      <!-- Terminal Body -->
+      <div id="modal-content-body" class="modal-body-stack hidden">
+        <!-- COMPACT ASSET HEADER -->
+        <header class="modal-asset-header">
+          <div class="modal-title-group">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="modal-ticker-badge" class="rank-badge">—</span>
+              <span id="modal-market-badge" class="role-badge role-janela" style="margin:0;">LIVE</span>
+              <span id="modal-star-slot"></span>
+              <h2 id="modal-asset-title" class="modal-title-main">—</h2>
+            </div>
+            <div class="live-price-hero">
+              <strong id="modal-price" class="live-price-value">—</strong>
+              <span id="modal-delta" class="live-price-delta">—</span>
+              <span id="modal-updated" class="muted" style="font-size:0.76rem;"></span>
+              <span id="modal-refresh-badge" class="refresh-status-badge hidden" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="modal-header-actions">
+            <div class="modal-horizon-pills" role="group" aria-label="Horizon">
+              <button id="modal-btn-curto" class="btn btn-sm btn-ghost btn-modal-h" data-h="curto_prazo" type="button">Short</button>
+              <button id="modal-btn-medio" class="btn btn-sm btn-ghost btn-modal-h" data-h="medio_prazo" type="button">Medium</button>
+              <button id="modal-btn-longo" class="btn btn-sm btn-ghost btn-modal-h" data-h="longo_prazo" type="button">Long</button>
+            </div>
+            <button id="modal-btn-sim" class="btn btn-action btn-sm" type="button">Simulate Investment</button>
+          </div>
+        </header>
+
+        <!-- DISCREET CACHE FALLBACK BANNER -->
+        <div id="modal-fallback-banner" class="fallback-cache-banner hidden" role="status"></div>
+
+        <!-- CRYPTO METHODOLOGICAL BANNER INSIDE MODAL -->
+        <div id="modal-crypto-warning-banner" class="crypto-warning-banner modal-crypto-banner hidden" role="alert">
+          <div class="crypto-banner-stack">
+            <div class="crypto-banner-row">
+              <span class="crypto-warning-badge">ISOLATED CRYPTO ENGINE</span>
+              <p class="crypto-warning-copy">
+                <strong>Methodological Notice:</strong> Cryptocurrencies follow dedicated evaluation criteria (Tokenomics, On-Chain Metrics, and Technical Flow), independent from traditional equities and ETFs. All crypto pairs are evaluated strictly in USD ($); use crypto scores as complementary quantitative research.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN GRID: LEFT (CHARTS + DCA SIMULATOR) | RIGHT (QUANTITATIVE SCORE) -->
+        <div class="modal-fmp-grid">
+          <!-- PRIMARY COLUMN (PROFESSIONAL CHART & DCA SIMULATOR) -->
+          <div class="modal-main-col">
+            <!-- TRADINGVIEW CHART -->
+            <section class="tv-chart-shell" aria-label="Professional Candlestick Chart">
+              <div class="tv-chart-meta">
+                <span><strong>Professional Chart</strong> · Candlestick</span>
+                <code id="modal-tv-symbol">—</code>
+              </div>
+              <div id="tradingview-modal-container" style="height: 410px; width: 100%; border-radius: 4px; overflow: hidden;"></div>
+            </section>
+
+            <!-- PLOTLY 3-YEAR CHART & DCA SIMULATOR -->
+            <section id="svc-panel" class="svc-panel" aria-label="Historical Chart and DCA Simulator">
+              <div class="svc-card">
+                <div class="svc-head">
+                  <h3>3-Year Price &amp; Volume Chart</h3>
+                  <span class="muted" id="svc-chart-meta"></span>
+                </div>
+                <div id="svc-chart-price" class="svc-plot"></div>
+              </div>
+
+              <div class="svc-card">
+                <div class="svc-head">
+                  <h3>DCA Simulator &amp; Total Return</h3>
+                  <span class="svc-tag">DIVIDENDS · VS. S&amp;P 500</span>
+                </div>
+                <form id="svc-dca-form" class="svc-dca-form" autocomplete="off">
+                  <label>Contribution ($)<input id="svc-dca-amount" type="number" min="1" step="any" value="500" /></label>
+                  <label>Frequency<select id="svc-dca-freq"><option value="mensal">Monthly</option><option value="quinzenal">Biweekly</option><option value="semanal">Weekly</option><option value="trimestral">Quarterly</option></select></label>
+                  <label>Years<input id="svc-dca-years" type="number" min="0.25" max="10" step="0.25" value="3" /></label>
+                  <button class="btn btn-action btn-sm" type="submit">Run DCA</button>
+                </form>
+                <div id="svc-dca-result" class="muted">Set parameters above and click Run DCA.</div>
+                <div id="svc-dca-plot" class="svc-plot svc-plot-sm"></div>
+                <details class="svc-csv-box">
+                  <summary>Import Brokerage CSV (Average Cost &amp; Total Return vs. S&amp;P 500)</summary>
+                  <div class="svc-csv-controls">
+                    <input id="svc-csv-file" type="file" accept=".csv,.txt" />
+                    <button id="btn-svc-csv-sample" class="btn btn-ghost btn-sm" type="button">Load Sample</button>
+                  </div>
+                  <textarea id="svc-csv-text" class="svc-csv-textarea" rows="3" placeholder="date,ticker,side,quantity,price&#10;2024-01-15,AAPL,BUY,10,185.50"></textarea>
+                  <div style="margin-top:6px;">
+                    <button id="btn-svc-csv-eval" class="btn btn-action btn-sm" type="button">Calculate Total Return vs. S&amp;P 500</button>
+                  </div>
+                  <div id="svc-csv-result" class="muted" style="margin-top:8px;"></div>
+                </details>
+              </div>
+            </section>
+          </div>
+
+          <!-- SIDEBAR COLUMN: QUANTITATIVE SCORE -->
+          <aside class="modal-side-col">
+            <section class="modal-verdict-col" aria-label="Quantitative Score">
+              <div id="modal-verdict-slot"></div>
+              <div id="modal-engine-scores-slot" class="mt-12"></div>
+              <div id="modal-pillars-slot" class="mt-12"></div>
+              <div id="modal-scores-strip" class="watchlist-scores-strip mt-12"></div>
+            </section>
+            <div id="modal-memoria-slot"></div>
+            <div id="modal-tactical-slot"></div>
+            <div id="modal-exit-slot" class="advanced-only"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAAS AUTHENTICATION MODAL -->
+  <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-modal-card" role="document">
+      <button
+        id="btn-auth-close"
+        class="modal-close-btn"
+        type="button"
+        aria-label="Close"
+        onclick="closeAuthModal()"
+      >
+        ✕
+      </button>
+
+      <div class="auth-modal-header">
+        <span class="auth-modal-eyebrow">ACCESS · COREASSETS</span>
+        <h2 id="auth-modal-title" class="auth-modal-title">Sign In</h2>
+        <p id="auth-modal-sub" class="auth-modal-sub">
+          Access your synced Watchlist and 24/7 technical alerts.
+        </p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Sign In or Sign Up">
+        <button
+          id="auth-tab-login"
+          class="auth-tab-btn active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-auth-tab="login"
+        >
+          Sign In
+        </button>
+        <button
+          id="auth-tab-register"
+          class="auth-tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-auth-tab="register"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="on" novalidate>
+        <div class="auth-field">
+          <label for="auth-email">Email</label>
+          <input
+            id="auth-email"
+            name="email"
+            type="email"
+            placeholder="name@domain.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="auth-password">Password</label>
+          <input
+            id="auth-password"
+            name="password"
+            type="password"
+            placeholder="Minimum 6 characters"
+            autocomplete="current-password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <div id="auth-feedback" class="auth-feedback hidden" role="status" aria-live="polite"></div>
+
+        <button id="auth-submit-btn" class="btn btn-primary auth-submit-btn" type="submit">
+          Sign In
+        </button>
+      </form>
+
+      <p class="auth-foot-note">
+        Session protected with secure encryption.
+      </p>
+    </div>
+  </div>
+
+  <script src="https://s3.tradingview.com/tv.js" defer></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
+  <script src="app.js?v=38.0" defer></script>
+  <script src="services.js?v=4.0" defer></script>
+</body>
+</html>

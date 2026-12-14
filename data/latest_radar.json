@@ -1,0 +1,876 @@
+{
+  "schema_version": "5.1",
+  "generated_at": "2026-12-09T05:13:41.190284+00:00",
+  "disclaimer": "AVISO IMPORTANTE: Painel multi-mercado e multi-horizonte exclusivamente educacional. Nunca emite ordens reais, nunca mistura mercados diferentes no mesmo ranking, nunca mistura notas entre horizontes e nenhuma nota (mesmo 100) garante lucro.",
+  "usd_brl": {
+    "ticker": "USDBRL=X",
+    "status": "ok",
+    "rate": 5.7107,
+    "previous_close": 5.6884,
+    "daily_change_pct": 0.39,
+    "return_1m_pct": 3.67,
+    "return_3m_pct": 11.91,
+    "return_6m_pct": 12.52,
+    "return_12m_pct": 5.17,
+    "sma_20": 5.7288,
+    "sma_50": 5.4174,
+    "sma_200": 5.1926,
+    "high_52w": 5.948,
+    "low_52w": 4.9064,
+    "last_date": "2026-12-09",
+    "warning": null,
+    "manual_url": "https://finance.yahoo.com/quote/USDBRL=X"
+  },
+  "files": {
+    "br": "radar_br.json",
+    "us": "radar_us.json",
+    "crypto": "radar_crypto.json",
+    "etfs": "radar_etfs.json",
+    "us_etfs": "radar_us_etfs.json"
+  },
+  "regions_summary": {
+    "BR": {
+      "market": "BR",
+      "currency": "BRL",
+      "total_assets": 50,
+      "horizon_status_counts": {
+        "curto_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 36,
+          "cautela": 10,
+          "alinhamento_tecnico": 4
+        },
+        "medio_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 18,
+          "cautela": 27,
+          "alinhamento_tecnico": 5
+        },
+        "longo_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 25,
+          "cautela": 5,
+          "alinhamento_tecnico": 20
+        }
+      },
+      "sell_alert_counts": {
+        "zona_realizacao": 0,
+        "atencao_saida": 1,
+        "neutro_saida": 1,
+        "sem_esgotamento": 48
+      },
+      "avg_scores": {
+        "curto_prazo": 53.2,
+        "medio_prazo": 44.0,
+        "longo_prazo": 65.2,
+        "take_profit": 15.0
+      },
+      "usd_brl_rate": 5.7107,
+      "usd_brl_daily_change_pct": 0.39,
+      "macro_regime": "misto",
+      "macro_headlines_collected": 20,
+      "macro_sources_ok": 4,
+      "macro_sources_total": 4
+    },
+    "US": {
+      "market": "US",
+      "currency": "USD",
+      "total_assets": 50,
+      "horizon_status_counts": {
+        "curto_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 27,
+          "cautela": 8,
+          "alinhamento_tecnico": 15
+        },
+        "medio_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 10,
+          "cautela": 21,
+          "alinhamento_tecnico": 19
+        },
+        "longo_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 23,
+          "cautela": 7,
+          "alinhamento_tecnico": 20
+        }
+      },
+      "sell_alert_counts": {
+        "zona_realizacao": 3,
+        "atencao_saida": 4,
+        "neutro_saida": 10,
+        "sem_esgotamento": 33
+      },
+      "avg_scores": {
+        "curto_prazo": 60.6,
+        "medio_prazo": 54.6,
+        "longo_prazo": 62.0,
+        "take_profit": 25.2
+      },
+      "usd_brl_rate": 5.7107,
+      "usd_brl_daily_change_pct": 0.39,
+      "macro_regime": "misto",
+      "macro_headlines_collected": 20,
+      "macro_sources_ok": 4,
+      "macro_sources_total": 4
+    },
+    "CRYPTO": {
+      "market": "CRYPTO",
+      "currency": "USD",
+      "total_assets": 15,
+      "horizon_status_counts": {
+        "curto_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 0,
+          "cautela": 15
+        },
+        "medio_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 0,
+          "cautela": 0
+        },
+        "longo_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 6,
+          "cautela": 9
+        }
+      },
+      "sell_alert_counts": {
+        "zona_realizacao": 0,
+        "atencao_saida": 0,
+        "neutro_saida": 0,
+        "sem_esgotamento": 15
+      },
+      "avg_scores": {
+        "curto_prazo": 19.1,
+        "medio_prazo": null,
+        "longo_prazo": 41.7,
+        "take_profit": 2.0
+      },
+      "usd_brl_rate": 5.7107,
+      "usd_brl_daily_change_pct": 0.39,
+      "macro_regime": "misto",
+      "macro_headlines_collected": 20,
+      "macro_sources_ok": 4,
+      "macro_sources_total": 4
+    },
+    "ETFS": {
+      "market": "ETFS",
+      "currency": "BRL",
+      "total_assets": 6,
+      "horizon_status_counts": {
+        "curto_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 1,
+          "cautela": 0,
+          "alinhamento_tecnico": 5
+        },
+        "medio_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 3,
+          "cautela": 3
+        },
+        "longo_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 1,
+          "cautela": 3,
+          "alinhamento_tecnico": 2
+        }
+      },
+      "sell_alert_counts": {
+        "zona_realizacao": 0,
+        "atencao_saida": 0,
+        "neutro_saida": 0,
+        "sem_esgotamento": 6
+      },
+      "avg_scores": {
+        "curto_prazo": 76.8,
+        "medio_prazo": 39.5,
+        "longo_prazo": 50.8,
+        "take_profit": 11.3
+      },
+      "usd_brl_rate": 5.7107,
+      "usd_brl_daily_change_pct": 0.39,
+      "macro_regime": "misto",
+      "macro_headlines_collected": 20,
+      "macro_sources_ok": 4,
+      "macro_sources_total": 4
+    },
+    "US_ETFS": {
+      "market": "US_ETFS",
+      "currency": "USD",
+      "total_assets": 6,
+      "horizon_status_counts": {
+        "curto_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 3,
+          "cautela": 0,
+          "alinhamento_tecnico": 3
+        },
+        "medio_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 0,
+          "cautela": 6
+        },
+        "longo_prazo": {
+          "janela_aporte": 0,
+          "foco_estudo": 0,
+          "monitorar": 0,
+          "cautela": 0,
+          "alinhamento_tecnico": 6
+        }
+      },
+      "sell_alert_counts": {
+        "zona_realizacao": 0,
+        "atencao_saida": 0,
+        "neutro_saida": 0,
+        "sem_esgotamento": 6
+      },
+      "avg_scores": {
+        "curto_prazo": 72.0,
+        "medio_prazo": 16.0,
+        "longo_prazo": 78.7,
+        "take_profit": 5.5
+      },
+      "usd_brl_rate": 5.7107,
+      "usd_brl_daily_change_pct": 0.39,
+      "macro_regime": "misto",
+      "macro_headlines_collected": 20,
+      "macro_sources_ok": 4,
+      "macro_sources_total": 4
+    }
+  },
+  "top10_by_region": {
+    "BR": {
+      "curto_prazo": [
+        "PRIO3.SA",
+        "BBSE3.SA",
+        "CXSE3.SA",
+        "PSSA3.SA",
+        "SANB11.SA",
+        "PETR4.SA",
+        "PETR3.SA",
+        "ISAE4.SA",
+        "VALE3.SA",
+        "ITUB4.SA"
+      ],
+      "medio_prazo": [
+        "GOAU4.SA",
+        "GGBR4.SA",
+        "SUZB3.SA",
+        "ABEV3.SA",
+        "SMFT3.SA",
+        "EMBJ3.SA",
+        "ASAI3.SA",
+        "VIVT3.SA",
+        "CSMG3.SA",
+        "TIMS3.SA"
+      ],
+      "longo_prazo": [
+        "PETR4.SA",
+        "PETR3.SA",
+        "CYRE3.SA",
+        "BBDC4.SA",
+        "BBDC3.SA",
+        "ISAE4.SA",
+        "RENT3.SA",
+        "LREN3.SA",
+        "CMIG4.SA",
+        "BBSE3.SA"
+      ]
+    },
+    "US": {
+      "curto_prazo": [
+        "JPM",
+        "BAC",
+        "XOM",
+        "CVX",
+        "NFLX",
+        "JNJ",
+        "GS",
+        "AAPL",
+        "MSFT",
+        "WMT"
+      ],
+      "medio_prazo": [
+        "KO",
+        "COST",
+        "JNJ",
+        "PG",
+        "LLY",
+        "WMT",
+        "ABBV",
+        "AMZN",
+        "BRK-B",
+        "TMO"
+      ],
+      "longo_prazo": [
+        "GS",
+        "ORCL",
+        "QCOM",
+        "BAC",
+        "JPM",
+        "XOM",
+        "CVX",
+        "MU",
+        "GOOGL",
+        "GOOG"
+      ]
+    },
+    "CRYPTO": {
+      "curto_prazo": [
+        "BCH-USD",
+        "BTC-USD",
+        "ADA-USD",
+        "ATOM-USD",
+        "AVAX-USD",
+        "BNB-USD",
+        "DOGE-USD",
+        "DOT-USD",
+        "ETH-USD",
+        "LINK-USD"
+      ],
+      "medio_prazo": [],
+      "longo_prazo": [
+        "BTC-USD",
+        "ETH-USD",
+        "DOGE-USD",
+        "LTC-USD",
+        "SOL-USD",
+        "LINK-USD",
+        "BCH-USD",
+        "ADA-USD",
+        "XRP-USD",
+        "BNB-USD"
+      ]
+    },
+    "ETFS": {
+      "curto_prazo": [
+        "MSFT34.SA",
+        "IVVB11.SA",
+        "BOVA11.SA",
+        "AAPL34.SA",
+        "NVDC34.SA",
+        "GOLD11.SA"
+      ],
+      "medio_prazo": [
+        "AAPL34.SA",
+        "IVVB11.SA",
+        "MSFT34.SA",
+        "GOLD11.SA",
+        "BOVA11.SA",
+        "NVDC34.SA"
+      ],
+      "longo_prazo": [
+        "IVVB11.SA",
+        "NVDC34.SA",
+        "MSFT34.SA",
+        "AAPL34.SA",
+        "BOVA11.SA",
+        "GOLD11.SA"
+      ]
+    },
+    "US_ETFS": {
+      "curto_prazo": [
+        "SPY",
+        "VOO",
+        "PBR",
+        "BABA",
+        "TSM",
+        "QQQ"
+      ],
+      "medio_prazo": [
+        "SPY",
+        "VOO",
+        "QQQ",
+        "BABA",
+        "PBR",
+        "TSM"
+      ],
+      "longo_prazo": [
+        "PBR",
+        "BABA",
+        "TSM",
+        "QQQ",
+        "SPY",
+        "VOO"
+      ]
+    }
+  },
+  "macro": {
+    "collected_at": "2026-12-09T05:05:43.686841+00:00",
+    "macro_regime": "misto",
+    "summary": "Noticiário macro misto, alternando catalisadores positivos e pontos de atenção em juros, câmbio e atividade econômica.",
+    "total_headlines": 20,
+    "sources_ok": 4,
+    "sources_total": 4,
+    "sentiment_by_asset_class": {
+      "Ação BR": {
+        "impact": "Neutro",
+        "positive_score": 0,
+        "negative_score": 0,
+        "net_score": 0,
+        "matched_headlines": 3,
+        "positive_drivers": [],
+        "negative_drivers": [],
+        "rationale": "Impacto Neutro (0 sinais positivos vs 0 negativos em 3 manchete(s) ligada(s) a Ação BR; saldo +0)."
+      },
+      "FII": {
+        "impact": "Neutro",
+        "positive_score": 0,
+        "negative_score": 0,
+        "net_score": 0,
+        "matched_headlines": 4,
+        "positive_drivers": [],
+        "negative_drivers": [],
+        "rationale": "Impacto Neutro (0 sinais positivos vs 0 negativos em 4 manchete(s) ligada(s) a FII; saldo +0)."
+      },
+      "ETF": {
+        "impact": "Positivo",
+        "positive_score": 5,
+        "negative_score": 0,
+        "net_score": 5,
+        "matched_headlines": 13,
+        "positive_drivers": [
+          "gain",
+          "grow"
+        ],
+        "negative_drivers": [],
+        "rationale": "Impacto Positivo (5 sinais positivos vs 0 negativos em 13 manchete(s) ligada(s) a ETF; saldo +5)."
+      },
+      "BDR": {
+        "impact": "Positivo",
+        "positive_score": 4,
+        "negative_score": 0,
+        "net_score": 4,
+        "matched_headlines": 12,
+        "positive_drivers": [
+          "gain",
+          "grow"
+        ],
+        "negative_drivers": [],
+        "rationale": "Impacto Positivo (4 sinais positivos vs 0 negativos em 12 manchete(s) ligada(s) a BDR; saldo +4)."
+      },
+      "Stock EUA": {
+        "impact": "Positivo",
+        "positive_score": 5,
+        "negative_score": 0,
+        "net_score": 5,
+        "matched_headlines": 13,
+        "positive_drivers": [
+          "gain",
+          "grow"
+        ],
+        "negative_drivers": [],
+        "rationale": "Impacto Positivo (5 sinais positivos vs 0 negativos em 13 manchete(s) ligada(s) a Stock EUA; saldo +5)."
+      }
+    },
+    "signals": {
+      "stress_mentions": 6,
+      "constructive_mentions": 4,
+      "top_stress_terms": [
+        "fed",
+        "juros",
+        "selic"
+      ],
+      "top_constructive_terms": [
+        "alta",
+        "estabilidade",
+        "recorde",
+        "record"
+      ]
+    },
+    "sources": [
+      {
+        "id": "infomoney",
+        "name": "InfoMoney",
+        "region": "Brasil",
+        "status": "ok",
+        "method": "rss",
+        "manual_url": "https://www.infomoney.com.br/mercados/",
+        "warning": null,
+        "headline_count": 5,
+        "headlines": [
+          {
+            "source": "InfoMoney",
+            "title": "Dia de Sorte: confira o resultado do concurso 1367 sorteado nesta terça (8)",
+            "url": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1367-sorteado-nesta-terca-8/",
+            "published": "Wed, 09 Dec 2026 00:16:59 +0000",
+            "summary": "O prêmio estimado para este concurso era de R$ 100 mil The post Dia de Sorte: confira o resultado do concurso 1367 sorteado nesta terça (8) appeared first on InfoMoney ."
+          },
+          {
+            "source": "InfoMoney",
+            "title": "Lotofácil hoje, concurso 3849: confira o resultado sorteado neste terça (8)",
+            "url": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3849-confira-o-resultado-sorteado-neste-terca-8/",
+            "published": "Wed, 09 Dec 2026 00:14:14 +0000",
+            "summary": "O prêmio estimado era de R$ 2 milhões The post Lotofácil hoje, concurso 3849: confira o resultado sorteado neste terça (8) appeared first on InfoMoney ."
+          },
+          {
+            "source": "InfoMoney",
+            "title": "Quina hoje, concurso 7181: confira o resultado sorteado nesta terça (8)",
+            "url": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7181-confira-o-resultado-sorteado-nesta-terca-8/",
+            "published": "Wed, 09 Dec 2026 00:06:10 +0000",
+            "summary": "O prêmio estimado era de R$ 5,2 milhões The post Quina hoje, concurso 7181: confira o resultado sorteado nesta terça (8) appeared first on InfoMoney ."
+          },
+          {
+            "source": "InfoMoney",
+            "title": "Mega-Sena hoje, concurso 3096: confira o resultado sorteado nesta terça-feira (8)",
+            "url": "https://www.infomoney.com.br/consumo/mega-sena-hoje-concurso-3096-confira-o-resultado-sorteado-nesta-terca-feira-8/",
+            "published": "Wed, 09 Dec 2026 00:02:54 +0000",
+            "summary": "O prêmio estimado era de R$ 3 milhões The post Mega-Sena hoje, concurso 3096: confira o resultado sorteado nesta terça-feira (8) appeared first on InfoMoney ."
+          },
+          {
+            "source": "InfoMoney",
+            "title": "Oposição diz que vai propor mudanças no pacote fiscal de Lula por meio de emendas",
+            "url": "https://www.infomoney.com.br/politica/oposicao-diz-que-vai-propor-mudancas-no-pacote-fiscal-de-lula-por-meio-de-emendas/",
+            "published": "Tue, 08 Dec 2026 23:52:53 +0000",
+            "summary": "Rogério Marinho pede prazo de ao menos 48 horas para análise das medidas e defende contribuição equilibrada dos três Poderes para o ajuste das contas públicas The post Oposição diz que vai propor mudanças no pacote fisc…"
+          }
+        ]
+      },
+      {
+        "id": "bloomberg",
+        "name": "Bloomberg Markets",
+        "region": "Global",
+        "status": "ok",
+        "method": "rss",
+        "manual_url": "https://www.bloomberg.com/markets",
+        "warning": null,
+        "headline_count": 5,
+        "headlines": [
+          {
+            "source": "Bloomberg Markets",
+            "title": "Gold Fields Pulls Northern Star Bid after Second Rejection",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-07/northern-star-rejects-sweetened-takeover-bid-from-gold-fields",
+            "published": "Mon, 07 Dec 2026 21:30:32 GMT",
+            "summary": "Gold Fields Ltd. withdrew its improved cash-and-shares takeover offer for Northern Star Resources Ltd. after a second rejection earlier this week, sending shares in Australia’s biggest gold miner down almost 12%."
+          },
+          {
+            "source": "Bloomberg Markets",
+            "title": "Nasdaq Futures Fall on AI Worries, Treasuries Gain: Markets Wrap",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-08/stock-market-today-dow-s-p-live-updates",
+            "published": "Tue, 08 Dec 2026 22:08:46 GMT",
+            "summary": "Nasdaq futures declined along with Asian shares as investors turned cautious on the artificial intelligence trade ahead of Nvidia Corp.’s deadline to file its delayed quarterly financials, while the Federal Reserve’s in…"
+          },
+          {
+            "source": "Bloomberg Markets",
+            "title": "Aussie-Kiwi Dollar Has Peaked on Rate Split, Strategists Say",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-09/aussie-kiwi-dollar-has-peaked-on-rate-split-strategists-say",
+            "published": "Wed, 09 Dec 2026 04:39:00 GMT",
+            "summary": "Australia’s dollar has likely peaked against its New Zealand peer as a hawkish monetary policy by the latter’s central bank contrasts with a softer stance in Sydney."
+          },
+          {
+            "source": "Bloomberg Markets",
+            "title": "US Bonds Gain as Traders Eye AI Trade Risks Before Fed Decision",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-09/treasuries-gain-across-the-curve-as-traders-eye-ai-trade-risks",
+            "published": "Wed, 09 Dec 2026 03:43:18 GMT",
+            "summary": "US Treasuries advanced as concerns about the artificial intelligence stock trade boosted demand for havens and traders geared up for a Federal Reserve interest-rate decision."
+          },
+          {
+            "source": "Bloomberg Markets",
+            "title": "Corn Falls to Two-Week Low on Weak Demand for Exports, Ethanol",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-09/corn-falls-to-two-week-low-on-weak-demand-for-exports-ethanol",
+            "published": "Wed, 09 Dec 2026 04:24:38 GMT",
+            "summary": "Corn futures fell for the fourth day — the longest losing streak since October — on growing expectations a US Department of Agriculture report due on Thursday will show a decline in exports."
+          }
+        ]
+      },
+      {
+        "id": "reuters",
+        "name": "Reuters",
+        "region": "Global",
+        "status": "ok",
+        "method": "rss",
+        "manual_url": "https://www.reuters.com/markets/",
+        "warning": null,
+        "headline_count": 5,
+        "headlines": [
+          {
+            "source": "Reuters",
+            "title": "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport - Reuters",
+            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg?oc=5",
+            "published": "Tue, 08 Dec 2026 20:54:29 GMT",
+            "summary": "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport Reuters"
+          },
+          {
+            "source": "Reuters",
+            "title": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds - Reuters",
+            "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRmJBTkNmUHE3bFZpbDNZdExwWTE5d2ZjVU11UFJoQ2JyVkxMZmN4TjU3TndPUnlUZjQ0U1RjYUZUTXJ2MTUyV0wwWlFGY0trZV85N1lYMG0wNWk4WVdOXzZpUEVGbTRSRDN4dWZvY19XYnNHdkJIM3JMVHp1ajZ6M3IyY3Y5aGFqdU93UElDU0xudnlKb2Q2R2d0YWZuc2tCSk5BTUpUM2p6QmlzQjlZT3NQVmROdTRxQzdqWVNKYm9qQQ?oc=5",
+            "published": "Mon, 07 Dec 2026 20:38:00 GMT",
+            "summary": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds Reuters"
+          },
+          {
+            "source": "Reuters",
+            "title": "Dollar holds near 21-month peak as markets brace for Fed hike - Reuters",
+            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONjdNV25jVGVlRlBVeWwxVnNwN2dsdGU0WENZRHBYTmpPMl9ueUtKUC1Ob0xKaTNDemlzYW9RRnJ6cEI0YlFJMUp4TGZWS3ZBTHoxMVktaEVmcDhKWXE4TzFrY3lZZExqenJac09mYmtsUjcxeDhWeF96Umtaekppdl9adnl3S0dXT1M4eHJzNHJiay1iT3E5VjJhUk1obV9Ja2NVajZGNDc?oc=5",
+            "published": "Tue, 08 Dec 2026 20:33:48 GMT",
+            "summary": "Dollar holds near 21-month peak as markets brace for Fed hike Reuters"
+          },
+          {
+            "source": "Reuters",
+            "title": "India's silver economy grows, but senior care is out of reach for most people - Reuters",
+            "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT2MzTGlfR3puVlRrbWdHR0ZkUDhCR2VOdmdpRG1lMER1YTMwbktRMFlCRV9yanltUF9QckZEM1ZpS25oRmpzWGh6VHYyOEctRUZfWm53Z09tazJJMC1xa3BteUN6OWJBRlNLQW5qcW5oZlZLSFBna0JHbWN0cWJSdVZtYXdXeWZZX20yY0Z5T1RJdzVPd2R0S2tFYjU3bDhLdmlLQnlVVDhZSDdhNVptVjRR?oc=5",
+            "published": "Tue, 08 Dec 2026 03:12:14 GMT",
+            "summary": "India's silver economy grows, but senior care is out of reach for most people Reuters"
+          },
+          {
+            "source": "Reuters",
+            "title": "Gold edges down as traders brace for Fed's final rate decision of the year - Reuters",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+            "published": "Tue, 08 Dec 2026 02:12:00 GMT",
+            "summary": "Gold edges down as traders brace for Fed's final rate decision of the year Reuters"
+          }
+        ]
+      },
+      {
+        "id": "b3_bora_investir",
+        "name": "B3 Bora Investir",
+        "region": "Brasil",
+        "status": "ok",
+        "method": "rss",
+        "manual_url": "https://borainvestir.b3.com.br/noticias/",
+        "warning": null,
+        "headline_count": 5,
+        "headlines": [
+          {
+            "source": "B3 Bora Investir",
+            "title": "Ibovespa B3 cede 0,68%, com cautela antes da Super Quarta; dólar vai a R$ 5,72",
+            "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-cede-068-com-cautela-antes-da-super-quarta-dolar-vai-a-r-572/",
+            "published": "Tue, 08 Dec 2026 21:52:51 +0000",
+            "summary": "Veja como se comportaram o Ibovespa B3 e o dólar nesta terça-feira (8) e o que movimentou os ativos"
+          },
+          {
+            "source": "B3 Bora Investir",
+            "title": "Escala 5×2: quais os efeitos para os FIIs de shoppings?",
+            "url": "https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/fundos-investimento/escala-5x2-quais-os-efeitos-para-os-fiis-de-shoppings/",
+            "published": "Tue, 08 Dec 2026 20:20:02 +0000",
+            "summary": "Mudança na jornada de trabalho pode elevar custos dos lojistas e afetar a produtividade e os resultados do setor"
+          },
+          {
+            "source": "B3 Bora Investir",
+            "title": "Copom deve manter a Selic em 13,75%, mas mercado está atento à aprovação do pacote fiscal e ao tom do comunicado",
+            "url": "https://borainvestir.b3.com.br/noticias/copom-deve-manter-a-selic-em-1375-mas-mercado-esta-atento-a-aprovacao-do-pacote-fiscal-e-ao-tom-do-comunicado/",
+            "published": "Tue, 08 Dec 2026 17:27:55 +0000",
+            "summary": "Para especialistas, os juros podem permanecer altos por mais tempo, com início dos cortes no primeiro semestre de 2027, se o pacote fiscal for aprovado sem desidratação"
+          },
+          {
+            "source": "B3 Bora Investir",
+            "title": "Comércio varia 0,1% em outubro e soma três meses de estabilidade",
+            "url": "https://borainvestir.b3.com.br/noticias/comercio-varia-01-em-outubro-e-soma-tres-meses-de-estabilidade/",
+            "published": "Tue, 08 Dec 2026 14:41:28 +0000",
+            "summary": "Em 12 meses, setor varejista apresenta alta de 1,7%, mostra IBGE"
+          },
+          {
+            "source": "B3 Bora Investir",
+            "title": "Pix bate recorde e supera 330 milhões de transações em um dia",
+            "url": "https://borainvestir.b3.com.br/noticias/pix-bate-recorde-e-supera-330-milhoes-de-transacoes-em-um-dia/",
+            "published": "Tue, 08 Dec 2026 14:24:20 +0000",
+            "summary": "Recorde anterior de movimentações no Pix havia sido registrado no início de novembro"
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "manual_research_links": [
+      {
+        "source": "Valor Econômico",
+        "query": "Ibovespa Selic juros inflação",
+        "url": "https://valor.globo.com/busca/?q=Ibovespa+Selic+juros+infla%C3%A7%C3%A3o",
+        "note": "Busca direta (conteúdo pode exigir assinatura/leitura manual)."
+      },
+      {
+        "source": "Forbes Money",
+        "query": "Ibovespa Selic juros inflação",
+        "url": "https://forbes.com.br/?s=Ibovespa+Selic+juros+infla%C3%A7%C3%A3o",
+        "note": "Pesquisa editorial direta no portal Forbes Brasil / Money."
+      },
+      {
+        "source": "Valor Econômico",
+        "query": "dólar Fed mercados globais",
+        "url": "https://valor.globo.com/busca/?q=d%C3%B3lar+Fed+mercados+globais",
+        "note": "Busca direta (conteúdo pode exigir assinatura/leitura manual)."
+      },
+      {
+        "source": "Forbes Money",
+        "query": "dólar Fed mercados globais",
+        "url": "https://forbes.com.br/?s=d%C3%B3lar+Fed+mercados+globais",
+        "note": "Pesquisa editorial direta no portal Forbes Brasil / Money."
+      }
+    ],
+    "headlines": [
+      {
+        "source": "InfoMoney",
+        "title": "Dia de Sorte: confira o resultado do concurso 1367 sorteado nesta terça (8)",
+        "url": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1367-sorteado-nesta-terca-8/",
+        "published": "Wed, 09 Dec 2026 00:16:59 +0000",
+        "summary": "O prêmio estimado para este concurso era de R$ 100 mil The post Dia de Sorte: confira o resultado do concurso 1367 sorteado nesta terça (8) appeared first on InfoMoney ."
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Lotofácil hoje, concurso 3849: confira o resultado sorteado neste terça (8)",
+        "url": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3849-confira-o-resultado-sorteado-neste-terca-8/",
+        "published": "Wed, 09 Dec 2026 00:14:14 +0000",
+        "summary": "O prêmio estimado era de R$ 2 milhões The post Lotofácil hoje, concurso 3849: confira o resultado sorteado neste terça (8) appeared first on InfoMoney ."
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Quina hoje, concurso 7181: confira o resultado sorteado nesta terça (8)",
+        "url": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7181-confira-o-resultado-sorteado-nesta-terca-8/",
+        "published": "Wed, 09 Dec 2026 00:06:10 +0000",
+        "summary": "O prêmio estimado era de R$ 5,2 milhões The post Quina hoje, concurso 7181: confira o resultado sorteado nesta terça (8) appeared first on InfoMoney ."
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Mega-Sena hoje, concurso 3096: confira o resultado sorteado nesta terça-feira (8)",
+        "url": "https://www.infomoney.com.br/consumo/mega-sena-hoje-concurso-3096-confira-o-resultado-sorteado-nesta-terca-feira-8/",
+        "published": "Wed, 09 Dec 2026 00:02:54 +0000",
+        "summary": "O prêmio estimado era de R$ 3 milhões The post Mega-Sena hoje, concurso 3096: confira o resultado sorteado nesta terça-feira (8) appeared first on InfoMoney ."
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Oposição diz que vai propor mudanças no pacote fiscal de Lula por meio de emendas",
+        "url": "https://www.infomoney.com.br/politica/oposicao-diz-que-vai-propor-mudancas-no-pacote-fiscal-de-lula-por-meio-de-emendas/",
+        "published": "Tue, 08 Dec 2026 23:52:53 +0000",
+        "summary": "Rogério Marinho pede prazo de ao menos 48 horas para análise das medidas e defende contribuição equilibrada dos três Poderes para o ajuste das contas públicas The post Oposição diz que vai propor mudanças no pacote fisc…"
+      },
+      {
+        "source": "Bloomberg Markets",
+        "title": "Gold Fields Pulls Northern Star Bid after Second Rejection",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-07/northern-star-rejects-sweetened-takeover-bid-from-gold-fields",
+        "published": "Mon, 07 Dec 2026 21:30:32 GMT",
+        "summary": "Gold Fields Ltd. withdrew its improved cash-and-shares takeover offer for Northern Star Resources Ltd. after a second rejection earlier this week, sending shares in Australia’s biggest gold miner down almost 12%."
+      },
+      {
+        "source": "Bloomberg Markets",
+        "title": "Nasdaq Futures Fall on AI Worries, Treasuries Gain: Markets Wrap",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-08/stock-market-today-dow-s-p-live-updates",
+        "published": "Tue, 08 Dec 2026 22:08:46 GMT",
+        "summary": "Nasdaq futures declined along with Asian shares as investors turned cautious on the artificial intelligence trade ahead of Nvidia Corp.’s deadline to file its delayed quarterly financials, while the Federal Reserve’s in…"
+      },
+      {
+        "source": "Bloomberg Markets",
+        "title": "Aussie-Kiwi Dollar Has Peaked on Rate Split, Strategists Say",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/aussie-kiwi-dollar-has-peaked-on-rate-split-strategists-say",
+        "published": "Wed, 09 Dec 2026 04:39:00 GMT",
+        "summary": "Australia’s dollar has likely peaked against its New Zealand peer as a hawkish monetary policy by the latter’s central bank contrasts with a softer stance in Sydney."
+      },
+      {
+        "source": "Bloomberg Markets",
+        "title": "US Bonds Gain as Traders Eye AI Trade Risks Before Fed Decision",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/treasuries-gain-across-the-curve-as-traders-eye-ai-trade-risks",
+        "published": "Wed, 09 Dec 2026 03:43:18 GMT",
+        "summary": "US Treasuries advanced as concerns about the artificial intelligence stock trade boosted demand for havens and traders geared up for a Federal Reserve interest-rate decision."
+      },
+      {
+        "source": "Bloomberg Markets",
+        "title": "Corn Falls to Two-Week Low on Weak Demand for Exports, Ethanol",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/corn-falls-to-two-week-low-on-weak-demand-for-exports-ethanol",
+        "published": "Wed, 09 Dec 2026 04:24:38 GMT",
+        "summary": "Corn futures fell for the fourth day — the longest losing streak since October — on growing expectations a US Department of Agriculture report due on Thursday will show a decline in exports."
+      },
+      {
+        "source": "Reuters",
+        "title": "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg?oc=5",
+        "published": "Tue, 08 Dec 2026 20:54:29 GMT",
+        "summary": "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport Reuters"
+      },
+      {
+        "source": "Reuters",
+        "title": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRmJBTkNmUHE3bFZpbDNZdExwWTE5d2ZjVU11UFJoQ2JyVkxMZmN4TjU3TndPUnlUZjQ0U1RjYUZUTXJ2MTUyV0wwWlFGY0trZV85N1lYMG0wNWk4WVdOXzZpUEVGbTRSRDN4dWZvY19XYnNHdkJIM3JMVHp1ajZ6M3IyY3Y5aGFqdU93UElDU0xudnlKb2Q2R2d0YWZuc2tCSk5BTUpUM2p6QmlzQjlZT3NQVmROdTRxQzdqWVNKYm9qQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 20:38:00 GMT",
+        "summary": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds Reuters"
+      },
+      {
+        "source": "Reuters",
+        "title": "Dollar holds near 21-month peak as markets brace for Fed hike - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONjdNV25jVGVlRlBVeWwxVnNwN2dsdGU0WENZRHBYTmpPMl9ueUtKUC1Ob0xKaTNDemlzYW9RRnJ6cEI0YlFJMUp4TGZWS3ZBTHoxMVktaEVmcDhKWXE4TzFrY3lZZExqenJac09mYmtsUjcxeDhWeF96Umtaekppdl9adnl3S0dXT1M4eHJzNHJiay1iT3E5VjJhUk1obV9Ja2NVajZGNDc?oc=5",
+        "published": "Tue, 08 Dec 2026 20:33:48 GMT",
+        "summary": "Dollar holds near 21-month peak as markets brace for Fed hike Reuters"
+      },
+      {
+        "source": "Reuters",
+        "title": "India's silver economy grows, but senior care is out of reach for most people - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT2MzTGlfR3puVlRrbWdHR0ZkUDhCR2VOdmdpRG1lMER1YTMwbktRMFlCRV9yanltUF9QckZEM1ZpS25oRmpzWGh6VHYyOEctRUZfWm53Z09tazJJMC1xa3BteUN6OWJBRlNLQW5qcW5oZlZLSFBna0JHbWN0cWJSdVZtYXdXeWZZX20yY0Z5T1RJdzVPd2R0S2tFYjU3bDhLdmlLQnlVVDhZSDdhNVptVjRR?oc=5",
+        "published": "Tue, 08 Dec 2026 03:12:14 GMT",
+        "summary": "India's silver economy grows, but senior care is out of reach for most people Reuters"
+      },
+      {
+        "source": "Reuters",
+        "title": "Gold edges down as traders brace for Fed's final rate decision of the year - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+        "published": "Tue, 08 Dec 2026 02:12:00 GMT",
+        "summary": "Gold edges down as traders brace for Fed's final rate decision of the year Reuters"
+      },
+      {
+        "source": "B3 Bora Investir",
+        "title": "Ibovespa B3 cede 0,68%, com cautela antes da Super Quarta; dólar vai a R$ 5,72",
+        "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-cede-068-com-cautela-antes-da-super-quarta-dolar-vai-a-r-572/",
+        "published": "Tue, 08 Dec 2026 21:52:51 +0000",
+        "summary": "Veja como se comportaram o Ibovespa B3 e o dólar nesta terça-feira (8) e o que movimentou os ativos"
+      },
+      {
+        "source": "B3 Bora Investir",
+        "title": "Escala 5×2: quais os efeitos para os FIIs de shoppings?",
+        "url": "https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/fundos-investimento/escala-5x2-quais-os-efeitos-para-os-fiis-de-shoppings/",
+        "published": "Tue, 08 Dec 2026 20:20:02 +0000",
+        "summary": "Mudança na jornada de trabalho pode elevar custos dos lojistas e afetar a produtividade e os resultados do setor"
+      },
+      {
+        "source": "B3 Bora Investir",
+        "title": "Copom deve manter a Selic em 13,75%, mas mercado está atento à aprovação do pacote fiscal e ao tom do comunicado",
+        "url": "https://borainvestir.b3.com.br/noticias/copom-deve-manter-a-selic-em-1375-mas-mercado-esta-atento-a-aprovacao-do-pacote-fiscal-e-ao-tom-do-comunicado/",
+        "published": "Tue, 08 Dec 2026 17:27:55 +0000",
+        "summary": "Para especialistas, os juros podem permanecer altos por mais tempo, com início dos cortes no primeiro semestre de 2027, se o pacote fiscal for aprovado sem desidratação"
+      },
+      {
+        "source": "B3 Bora Investir",
+        "title": "Comércio varia 0,1% em outubro e soma três meses de estabilidade",
+        "url": "https://borainvestir.b3.com.br/noticias/comercio-varia-01-em-outubro-e-soma-tres-meses-de-estabilidade/",
+        "published": "Tue, 08 Dec 2026 14:41:28 +0000",
+        "summary": "Em 12 meses, setor varejista apresenta alta de 1,7%, mostra IBGE"
+      },
+      {
+        "source": "B3 Bora Investir",
+        "title": "Pix bate recorde e supera 330 milhões de transações em um dia",
+        "url": "https://borainvestir.b3.com.br/noticias/pix-bate-recorde-e-supera-330-milhoes-de-transacoes-em-um-dia/",
+        "published": "Tue, 08 Dec 2026 14:24:20 +0000",
+        "summary": "Recorde anterior de movimentações no Pix havia sido registrado no início de novembro"
+      }
+    ]
+  },
+  "macro_benchmarks": {
+    "status": "ok",
+    "source": "FRED (via pandas-datareader)",
+    "warning": null,
+    "manual_url": "https://fred.stlouisfed.org/series/DGS10",
+    "series": {
+      "DGS10": {
+        "label": "US Treasury 10Y (%)",
+        "value": 5.01,
+        "date": "2026-12-07"
+      },
+      "FEDFUNDS": {
+        "label": "Fed Funds Rate (%)",
+        "value": 3.88,
+        "date": "2026-11-01"
+      }
+    }
+  }
+}

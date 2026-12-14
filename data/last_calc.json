@@ -1,0 +1,287 @@
+{
+  "schema_version": "2.0",
+  "disclaimer": "AVISO IMPORTANTE: Simulação estritamente educacional baseada em histórico de preços e volatilidade. Rentabilidade passada não garante retorno futuro. Não constitui recomendação financeira oficial nem executa operações em corretoras.",
+  "usd_brl": {
+    "ticker": "USDBRL=X",
+    "status": "ok",
+    "rate": 5.6503,
+    "previous_close": 5.8219,
+    "daily_change_pct": -2.95,
+    "return_1m_pct": 5.69,
+    "return_3m_pct": 9.04,
+    "return_6m_pct": 11.28,
+    "return_12m_pct": 5.99,
+    "sma_20": 5.6715,
+    "sma_50": 5.3426,
+    "sma_200": 5.1739,
+    "high_52w": 5.948,
+    "low_52w": 4.9064,
+    "last_date": "2026-11-27",
+    "warning": null,
+    "manual_url": "https://finance.yahoo.com/quote/USDBRL=X"
+  },
+  "generated_at": "2026-11-28T03:30:02.417041+00:00",
+  "parameters": {
+    "ticker": "PETR4.SA",
+    "simulated_amount": 5000.0,
+    "horizon_days": 180,
+    "asset_class": "Ação BR",
+    "estimated_units_at_last_price": 115.7675
+  },
+  "quant": {
+    "ticker": "PETR4.SA",
+    "name": "PETROBRAS   PN      N2",
+    "asset_class": "Ação BR",
+    "sector": "Energy",
+    "currency": "BRL",
+    "status": "ok",
+    "ta_engine": "pandas_ta_classic",
+    "history_points": 247,
+    "last_date": "2026-11-26",
+    "price": {
+      "last": 43.19,
+      "previous_close": 41.36,
+      "daily_change_pct": 4.42,
+      "return_1m_pct": -19.84,
+      "return_3m_pct": 4.45,
+      "return_6m_pct": 5.78,
+      "return_12m_pct": 46.25,
+      "high_52w": 59.68,
+      "low_52w": 27.87,
+      "distance_from_high_52w_pct": -27.63
+    },
+    "fair_price": {
+      "estimated_fair_price": 45.58,
+      "discount_pct": 5.24,
+      "status": "Descontado",
+      "formula": "50% SMA_200 (43.63) + 30% SMA_50 (50.04) + 20% Ponto_Medio_52s (43.77)",
+      "components": {
+        "sma_200": 43.63,
+        "sma_50": 50.04,
+        "midpoint_52w": 43.77,
+        "weights": {
+          "SMA_200": 0.5,
+          "SMA_50": 0.3,
+          "Ponto_Medio_52s": 0.2
+        }
+      },
+      "disclaimer": "Estimativa educacional baseada em médias históricas de preço (não é valuation oficial nem garantia de retorno)."
+    },
+    "fx_normalization": {
+      "is_applied": false,
+      "reason": "Ativo não classificado como ETF/BDR com normalização cambial obrigatória."
+    },
+    "indicators": {
+      "sma_20": 45.52,
+      "sma_50": 50.04,
+      "sma_200": 43.63,
+      "ema_21": 45.56,
+      "rsi_14": 37.78,
+      "volatility_21d_pct": 39.74,
+      "volatility_63d_pct": 42.17,
+      "volatility_annualized_pct": 32.05,
+      "max_drawdown_12m_pct": -32.05,
+      "trend_regime": "abaixo_media_longa"
+    },
+    "fundamentals": {
+      "p_l": 3.83,
+      "div_yield_pct": 8.48,
+      "p_vp": 1.08,
+      "roe_pct": 30.24,
+      "net_margin_pct": 23.8,
+      "market_cap": 575779307520.0,
+      "coverage_count": 3,
+      "methodology_reference": "Investidor10, Status Invest e Fundamentus"
+    },
+    "methodology_links": [
+      {
+        "site": "Investidor10",
+        "url": "https://investidor10.com.br/acoes/petr4/",
+        "reference": "Referência metodológica de P/L, P/VP, DY e histórico"
+      },
+      {
+        "site": "Status Invest",
+        "url": "https://statusinvest.com.br/acoes/petr4",
+        "reference": "Referência metodológica de proventos, múltiplos e liquidez"
+      },
+      {
+        "site": "Fundamentus",
+        "url": "https://www.fundamentus.com.br/detalhes.php?papel=PETR4",
+        "reference": "Tabela clássica de múltiplos fundamentalistas B3"
+      }
+    ],
+    "warnings": []
+  },
+  "simulation": {
+    "horizon_volatility_pct": 22.51,
+    "estimated_trading_days": 124,
+    "cenario_estresse_1dp": {
+      "label": "Faixa de Estresse (-1 desvio histórico)",
+      "projected_value": 3874.65,
+      "variation_pct": -22.51
+    },
+    "cenario_referencia_neutra": {
+      "label": "Referência Neutra (capital preservado / 0%)",
+      "projected_value": 5000.0,
+      "variation_pct": 0.0
+    },
+    "cenario_tendencia_historica": {
+      "label": "Drift Histórico Amortecido (apenas descritivo)",
+      "projected_value": 5863.01,
+      "variation_pct": 17.26
+    },
+    "cenario_expansao_1dp": {
+      "label": "Faixa de Expansão (+1 desvio histórico)",
+      "projected_value": 6125.35,
+      "variation_pct": 22.51
+    },
+    "historical_drawdown_impact": 3397.5,
+    "disclaimer": "Simulação estritamente educacional baseada em volatilidade histórica. Rentabilidade passada não representa garantia de retorno futuro nem recomendação financeira."
+  },
+  "methodology_notes": {
+    "P/L": "Preço / Lucro (referência Investidor10, Status Invest e Fundamentus): indica quantos anos de lucro atual o mercado precifica; deve ser comparado ao setor e ao histórico do próprio ativo.",
+    "Div. Yield": "Dividend Yield 12m (referência Status Invest / Investidor10): proventos distribuídos nos últimos 12 meses divididos pela cotação atual.",
+    "P/VP": "Preço / Valor Patrimonial (referência Fundamentus / Status Invest): especialmente relevante em bancos e FIIs para comparar preço de tela e valor patrimonial.",
+    "RSI (14)": "Índice de Força Relativa (14 pregões): leituras > 70 sinalizam esticamento de curto prazo e < 30 sinalizam forte pressão vendedora recente.",
+    "Volatilidade": "Desvio-padrão anualizado dos retornos diários (√252): mede amplitude histórica de oscilação de preço, não direção futura.",
+    "Preço Justo Histórico": "Estimativa estatística básica ponderando médias históricas (50% SMA 200, 30% SMA 50 e 20% ponto médio das últimas 52 semanas). Serve como referência de desconto/ágio relativo, nunca como preço-alvo garantido.",
+    "Normalização Cambial (USD/BRL)": "Para ETFs internacionais e BDRs cotados em BRL, isola o efeito do dólar (USDBRL=X) pela fórmula (1 + Retorno_BRL) / (1 + Var_USDBRL) - 1, revelando a performance do ativo subjacente em USD."
+  },
+  "macro_research_links": [
+    {
+      "source": "Valor Econômico",
+      "query": "PETR4 PETROBRAS PN N2",
+      "url": "https://valor.globo.com/busca/?q=PETR4+PETROBRAS+PN+N2",
+      "note": "Busca direta (conteúdo pode exigir assinatura/leitura manual)."
+    },
+    {
+      "source": "Forbes Money",
+      "query": "PETR4 PETROBRAS PN N2",
+      "url": "https://forbes.com.br/?s=PETR4+PETROBRAS+PN+N2",
+      "note": "Pesquisa editorial direta no portal Forbes Brasil / Money."
+    }
+  ],
+  "risk": {
+    "status_atencao": "janela_aporte",
+    "status_label": "Janela de Aporte",
+    "conviction_index": 94,
+    "conviction_classification": "Janela de Aporte",
+    "conviction_formula": "Indice_Conviccao = clamp(0, 100, Base(35) + Desconto_Preco_Justo_Historico(-8 a +20) + Posicao_Medias_Moveis(0 a +5) + Desconto_Tecnico_RSI(-10 a +20) + Sentimento_Macro_Classe(-10 a +15) + Controle_Volatilidade(-12 a +8) + Fundamentos_Basicos(-5 a +7) + Penalidade_Integridade_Dados(-35 a 0)). Regra: nota > 80 => Janela de Aporte (estudo educacional).",
+    "conviction_breakdown": {
+      "raw_total": 94,
+      "final_score": 94,
+      "threshold_janela_aporte": "> 80",
+      "components": [
+        {
+          "component": "Base Inicial",
+          "points": 35,
+          "max_points": 35,
+          "observed_value": "dados_ok",
+          "reason": "Base neutra para ativos com histórico válido de preços."
+        },
+        {
+          "component": "Desconto vs Preço Justo Histórico",
+          "points": 15,
+          "max_points": 20,
+          "observed_value": "+5.24%",
+          "reason": "Preço (43.19) está 5.2% abaixo do Preço Justo histórico (45.58)."
+        },
+        {
+          "component": "Posição vs Médias Móveis",
+          "points": 5,
+          "max_points": 5,
+          "observed_value": "<50.04 e <43.63",
+          "reason": "Preço abaixo da SMA 50 e da SMA 200 (zona de desconto estatístico; requer checagem de fundamentos)."
+        },
+        {
+          "component": "Desconto Técnico (RSI 14)",
+          "points": 15,
+          "max_points": 20,
+          "observed_value": 37.78,
+          "reason": "RSI(14) em 37.8 indica desconto técnico relevante (<= 40)."
+        },
+        {
+          "component": "Controle de Volatilidade",
+          "points": 2,
+          "max_points": 8,
+          "observed_value": "32.0%",
+          "reason": "Volatilidade moderada a elevada (32.0% a.a.)."
+        },
+        {
+          "component": "Fundamentos Básicos (P/L, DY, P/VP)",
+          "points": 7,
+          "max_points": 7,
+          "observed_value": "P/L=3.83, DY=8.48, P/VP=1.08",
+          "reason": "DY 8.48% >= 5%; P/L moderado (3.83)"
+        },
+        {
+          "component": "Sentimento Macro da Classe",
+          "points": 15,
+          "max_points": 15,
+          "observed_value": "Positivo (Ação BR)",
+          "reason": "Impacto Positivo (4 sinais positivos vs 1 negativos em 7 manchete(s) ligada(s) a Ação BR; saldo +3)."
+        }
+      ]
+    },
+    "conviction_disclaimer": "Nota 100 NÃO garante lucro nem substitui análise própria. O Índice de Convicção é um modelo transparente de triagem educacional.",
+    "macro_class_sentiment": {
+      "asset_class_key": "Ação BR",
+      "impact": "Positivo",
+      "positive_score": 4,
+      "negative_score": 1,
+      "net_score": 3,
+      "matched_headlines": 7,
+      "positive_drivers": [
+        "alta",
+        "rally",
+        "sobe",
+        "dólar cai"
+      ],
+      "negative_drivers": [
+        "limitam ganhos"
+      ],
+      "rationale": "Impacto Positivo (4 sinais positivos vs 1 negativos em 7 manchete(s) ligada(s) a Ação BR; saldo +3)."
+    },
+    "score_triagem": 94,
+    "resumo_executivo": "Índice de Convicção 94/100 (> 80) — classificado como Janela de Aporte pela combinação de desconto frente às médias/RSI e sentimento macro favorável. Confirme fundamentos manualmente (nota 100 não garante lucro).",
+    "a_favor": [
+      "Desconto frente às médias históricas (5.2% abaixo de 45.58).",
+      "Preço (43.19) abaixo da SMA 50 (50.04) e SMA 200 (43.63), ampliando margem de estudo para desconto.",
+      "RSI(14) em região de desconto técnico (37.8), sem euforia de curto prazo.",
+      "Retorno acumulado positivo em 12 meses (+46.2%).",
+      "Dividend Yield 12m relevante (8.48%), sujeito à verificação de recorrência.",
+      "P/L em 3.83 dentro de faixa moderada para estudo.",
+      "Sentimento macro Positivo para Ação BR: Impacto Positivo (4 sinais positivos vs 1 negativos em 7 manchete(s) ligada(s) a Ação BR; saldo +3)."
+    ],
+    "riscos_premissas": [
+      "Estar abaixo das médias longas exige validar se a queda é temporária ou perda estrutural de fundamentos.",
+      "Volatilidade em 32.0% a.a. pode gerar oscilações relevantes.",
+      "Histórico de 12m inclui drawdown de -32.0%; considerar risco de cauda."
+    ],
+    "alertas": [
+      {
+        "code": "MODERATE_VOLATILITY",
+        "severity": "media",
+        "title": "Volatilidade moderada a elevada",
+        "message": "Volatilidade anualizada em 32.0% requer acompanhamento."
+      },
+      {
+        "code": "DEEP_DRAWDOWN",
+        "severity": "media",
+        "title": "Drawdown histórico acentuado (12m)",
+        "message": "Queda máxima pico-vale de -32.0% nos últimos 12 meses."
+      }
+    ],
+    "macro_highlights": [
+      {
+        "source": "B3 Bora Investir",
+        "title": "Petrobras e Vale limitam ganhos, mas Ibovespa B3 sobe 6% na semana; dólar cai a R$ 5,51",
+        "url": "https://borainvestir.b3.com.br/noticias/mercado/petrobras-e-vale-limitam-ganhos-mas-ibovespa-b3-sobe-6-na-semana-dolar-cai-a-r-551/",
+        "published": "Fri, 27 Nov 2026 21:46:32 +0000",
+        "matched_terms": [
+          "petrobras"
+        ]
+      }
+    ]
+  }
+}

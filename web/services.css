@@ -1,0 +1,46 @@
+.svc-panel{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.svc-card{background:#0A192F;border:1px solid #1E293B;border-radius:6px;padding:12px 14px}
+.svc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.svc-head h3{margin:0;font-size:.92rem;color:#F1F5F9}
+.svc-tag{font-size:.64rem;font-weight:700;letter-spacing:.06em;color:#06B6D4;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.3);padding:2px 7px;border-radius:4px}
+.svc-tag-regime{color:#FDE68A;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.38)}
+.svc-tag-new{color:#34D399;background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.38);font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
+.svc-plot{width:100%;min-height:340px}
+.svc-plot-sm{min-height:240px}
+.svc-plot:empty{min-height:0}
+.svc-dca-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.svc-dca-form label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;color:#94A3B8}
+.svc-dca-form input,.svc-dca-form select{background:#070E1C;border:1px solid #1E293B;border-radius:4px;color:#F1F5F9;padding:6px 8px;font-size:.82rem;width:120px}
+.svc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:6px 0}
+.svc-kpi{background:#070E1C;border:1px solid #1E293B;border-radius:4px;padding:7px 9px;display:flex;flex-direction:column;gap:2px}
+.svc-kpi span{font-size:.65rem;color:#94A3B8;text-transform:uppercase;letter-spacing:.04em}
+.svc-kpi strong{font-size:.94rem;color:#F1F5F9}
+.svc-kpi small{font-size:.67rem;color:#64748B}
+.svc-pos{color:#10B981!important}.svc-neg{color:#EF4444!important}.svc-warn{color:#D97706!important}
+.svc-note{font-size:.72rem;color:#94A3B8;line-height:1.45;margin:6px 0 0}
+.svc-plain-summary{background:rgba(6,182,212,.09);border-left:3px solid #06B6D4;border-radius:4px;padding:8px 11px;margin:4px 0 10px;font-size:.81rem;color:#E2E8F0;line-height:1.45}
+.svc-plain-summary strong{color:#67E8F9;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+.svc-risk-diff-box{margin-top:10px;padding:9px 11px;background:#070E1C;border:1px solid rgba(245,158,11,.28);border-radius:5px}
+.svc-risk-diff-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:.76rem;color:#FDE68A}
+.svc-bar{height:8px;border-radius:4px;background:#1E293B;overflow:hidden;margin:6px 0}
+.svc-bar>i{display:block;height:100%;background:linear-gradient(90deg,#EF4444,#D97706,#10B981)}
+.svc-table{width:100%;border-collapse:collapse;font-size:.75rem}
+.svc-table th,.svc-table td{padding:5px 6px;border-bottom:1px solid #1E293B;text-align:right;color:#CBD5E1}
+.svc-table th:first-child,.svc-table td:first-child{text-align:left}
+.svc-table th{color:#94A3B8;font-weight:600}
+.svc-list{margin:6px 0 0;padding-left:16px;font-size:.77rem;color:#CBD5E1;line-height:1.5}
+.svc-list li{margin-bottom:4px}
+.svc-list a{color:#60A5FA;text-decoration:none}.svc-list a:hover{text-decoration:underline}
+.svc-macro-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.svc-macro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.svc-peer-btn{background:#070E1C;border:1px solid #1E293B;border-radius:4px;color:#60A5FA;padding:2px 7px;font-size:.74rem;font-weight:700;cursor:pointer}
+.svc-peer-btn:hover{border-color:#06B6D4;color:#67E8F9}
+.svc-csv-box{margin-top:10px;border-top:1px dashed #1E293B;padding-top:8px;font-size:.76rem;color:#CBD5E1}
+.svc-csv-box summary{cursor:pointer;color:#93C5FD;font-weight:600;user-select:none}
+.svc-csv-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 6px}
+.svc-csv-controls input[type="file"]{font-size:.73rem;color:#94A3B8}
+.svc-csv-textarea{width:100%;background:#070E1C;border:1px solid #1E293B;border-radius:4px;color:#E2E8F0;font-family:monospace;font-size:.74rem;padding:6px 8px;resize:vertical}
+.crypto-banner-stack{display:flex;flex-direction:column;gap:8px;width:100%}
+.crypto-banner-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.crypto-risk-spread-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:5px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#FDE68A;font-size:.77rem;line-height:1.4}
+.crypto-spread-tag{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:3px;background:rgba(245,158,11,.22);color:#FBBF24;white-space:nowrap}
