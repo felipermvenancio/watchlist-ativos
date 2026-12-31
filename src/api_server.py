@@ -750,8 +750,15 @@ def _get_cached_context(market: str, sector: str | None) -> tuple[dict[str, Any]
 
 
 @app.get("/", include_in_schema=False)
-def root_redirect() -> RedirectResponse:
-    return RedirectResponse(url="/web/")
+def root_spa() -> FileResponse:
+    """Serve the CoreAssets React/TypeScript SPA directly at `/`."""
+    index_file = WEB_DIR / "index.html"
+    if not index_file.is_file():
+        raise HTTPException(status_code=404, detail="Frontend bundle not found. Run `npm run build`.")
+    return FileResponse(
+        path=str(index_file),
+        headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+    )
 
 
 def _fmt_ticker_price(val: float, decimals: int = 2, prefix: str = "", suffix: str = "") -> str:
@@ -4021,10 +4028,13 @@ def serve_dynamic_radar_json_file(
     return FileResponse(path=str(target_file))
 
 
-# Montagem nativa dos diretórios estáticos (`data/` e `web/`)
+# Native static mounts (`data/`, React `web/assets/`, and `/web/`)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 WEB_DIR.mkdir(parents=True, exist_ok=True)
+WEB_ASSETS_DIR = WEB_DIR / "assets"
+WEB_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/data", StaticFiles(directory=str(DATA_DIR)), name="data")
+app.mount("/assets", StaticFiles(directory=str(WEB_ASSETS_DIR)), name="assets")
 app.mount("/web", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
 
 

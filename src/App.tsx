@@ -25,7 +25,7 @@ import { GlobalAssetSearch } from './components/GlobalAssetSearch';
 
 type ActiveTab = 'explore' | 'simulate';
 
-const GITHUB_REPO_URL = 'https://github.com/YOUR_USERNAME/coreassets';
+const GITHUB_REPO_URL = 'https://github.com/felipermvenancio/watchlist-ativos';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('explore');

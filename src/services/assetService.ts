@@ -13,12 +13,22 @@ import {
 
 export type DataMode = 'live' | 'demo';
 
-const API_BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ||
-  'http://127.0.0.1:8000';
+const ENV_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(
+  /\/+$/,
+  ''
+);
 
-const REQUEST_TIMEOUT_MS = 3500;
-const SEARCH_TIMEOUT_MS = 2200;
+// In production (served directly by FastAPI at usecoreassets.com), use same-origin relative `/api/...`.
+// In local Vite dev (`npm run dev`), connect to local FastAPI on http://127.0.0.1:8000.
+const API_BASE_URL =
+  ENV_API_BASE !== undefined
+    ? ENV_API_BASE
+    : import.meta.env.DEV
+      ? 'http://127.0.0.1:8000'
+      : '';
+
+const REQUEST_TIMEOUT_MS = 6500;
+const SEARCH_TIMEOUT_MS = 3500;
 const OFFLINE_BACKOFF_MS = 15000;
 
 let lastBackendFailureAt = 0;
