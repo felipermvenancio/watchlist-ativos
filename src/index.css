@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom sleek range slider for Simulate & Plan */
+.ca-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ca-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #818cf8;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.ca-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #a5b4fc;
+}
+
+.ca-range-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #818cf8;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+
+/* Subtle skeleton shimmer */
+@keyframes ca-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ca-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 24, 27, 0.85) 25%,
+    rgba(39, 39, 42, 0.75) 50%,
+    rgba(24, 24, 27, 0.85) 75%
+  );
+  background-size: 200% 100%;
+  animation: ca-shimmer 1.2s ease-in-out infinite;
+}

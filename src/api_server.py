@@ -210,6 +210,8 @@ app = FastAPI(
 )
 
 ALLOWED_ORIGINS = [
+    "https://usecoreassets.com",
+    "https://www.usecoreassets.com",
     "https://coreassets.com.br",
     "https://www.coreassets.com.br",
     "https://watchlist-ativos.onrender.com",
@@ -228,16 +230,16 @@ app.add_middleware(
 
 @app.middleware("http")
 async def global_error_shield_middleware(request: Request, call_next):
-    """Proteção global anti-hang: captura exceções não tratadas sem expor nomes técnicos internos."""
+    """Global error shield returning structured English JSON responses."""
     try:
         return await call_next(request)
     except Exception as exc:
-        print(f"[API 500] Erro não tratado em {request.method} {request.url.path}: {exc}")
+        print(f"[API 500] Unhandled error on {request.method} {request.url.path}: {exc}")
         return JSONResponse(
             status_code=500,
             content={
-                "error": "Erro interno temporário no servidor. Tente atualizar em instantes.",
-                "message": "Erro interno temporário no servidor. Tente atualizar em instantes.",
+                "error": "Temporary internal server error. Please try again shortly.",
+                "message": "Temporary internal server error. Please try again shortly.",
                 "status": 500,
             },
         )
@@ -254,16 +256,24 @@ async def unsupported_market_handler(request: Request, exc: UnsupportedMarketErr
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
-    """Fallback global garantindo resposta JSON estruturada sem exposição de bibliotecas internas."""
-    print(f"[API 500] ExceptionHandler em {request.method} {request.url.path}: {exc}")
+    """Global fallback ensuring structured English JSON error responses."""
+    print(f"[API 500] ExceptionHandler on {request.method} {request.url.path}: {exc}")
     return JSONResponse(
         status_code=500,
         content={
-            "error": "Erro interno temporário no servidor. Tente atualizar em instantes.",
-            "message": "Erro interno temporário no servidor. Tente atualizar em instantes.",
+            "error": "Temporary internal server error. Please try again shortly.",
+            "message": "Temporary internal server error. Please try again shortly.",
             "status": 500,
         },
     )
+
+# CoreAssets Hybrid Public API (/api/search, /api/asset/{ticker}, /api/news/{ticker})
+try:
+    from src.services.coreassets_api import router as coreassets_public_router
+
+    app.include_router(coreassets_public_router)
+except Exception as _ca_exc:  # pragma: no cover
+    print(f"[CoreAssets API] Warning: public hybrid router unavailable ({_ca_exc}).")
 
 # Serviços avançados isolados (ML, DCA, SEC, rivais, notícias, macro, Plotly) — NÃO tocam o motor cripto
 try:

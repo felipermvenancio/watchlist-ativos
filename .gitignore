@@ -29,3 +29,8 @@ database.db
 .DS_Store
 Thumbs.db
 *.log
+
+# Frontend / Node
+node_modules/
+dist/
+tsconfig.tsbuildinfo
